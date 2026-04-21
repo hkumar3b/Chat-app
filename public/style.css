@@ -1,0 +1,220 @@
+:root {
+    --sidebar-bg: #202123;
+    --main-bg: #343541;
+    --text-primary: #ececf1;
+    --text-secondary: #c5c5d2;
+    --input-bg: #40414f;
+    --input-border: rgba(0, 0, 0, 0.1);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --hover-bg: #2a2b32;
+    --primary: #10a37f;
+    --user-avatar: #5436da;
+    --bot-avatar: #10a37f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar Styling */
+aside {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.new-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.new-chat-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Main Chat Area */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+}
+
+header {
+    display: none; /* ChatGPT-style headers are minimal or absent in desktop view */
+}
+
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 150px; /* Space for input */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.message-row {
+    width: 100%;
+    padding: 24px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.message-row.user {
+    background-color: var(--main-bg);
+}
+
+.message-row.received {
+    background-color: #444654;
+}
+
+.message-content {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.user .avatar {
+    background-color: var(--user-avatar);
+}
+
+.received .avatar {
+    background-color: var(--bot-avatar);
+}
+
+.text {
+    line-height: 1.6;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+/* Input Area */
+.input-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 0 40px;
+    background: linear-gradient(180deg, transparent, var(--main-bg) 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.input-box-wrapper {
+    width: 100%;
+    max-width: 800px;
+    padding: 0 20px;
+    position: relative;
+}
+
+.input-box {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    padding: 14px 45px 14px 16px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.send-icon {
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.send-icon:hover {
+    color: white;
+}
+
+.disclaimer {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.message-row {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    aside {
+        display: none;
+    }
+}
